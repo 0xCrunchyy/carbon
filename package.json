@@ -1,0 +1,23 @@
+{
+  "name": "carbon",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun run --cwd apps/desktop dev",
+    "build": "bun run --cwd apps/desktop build",
+    "tauri": "bun run --cwd apps/desktop tauri",
+    "tauri:dev": "bun run --cwd apps/desktop tauri:dev",
+    "tauri:dev2": "bun run --cwd apps/desktop tauri:dev2",
+    "tauri:build": "bun run --cwd apps/desktop tauri:build"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0"
+  }
+}
