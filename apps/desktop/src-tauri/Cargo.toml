@@ -1,0 +1,71 @@
+[package]
+name = "carbon"
+version = "0.1.0"
+edition = "2021"
+description = "Privacy-first AI coding assistant"
+authors = ["Carbon Team"]
+license = "MIT"
+
+[lib]
+name = "carbon_lib"
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[[bin]]
+name = "carbon"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# Tauri core
+tauri = { version = "2", features = [] }
+tauri-plugin-shell = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-sql = { version = "2", features = ["sqlite"] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+async-trait = "0.1"
+futures = "0.3"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Database - SQLite with runtime features
+sqlx = { version = "0.8", features = ["sqlite", "runtime-tokio-native-tls"] }
+
+# HTTP client for API calls
+reqwest = { version = "0.12", features = ["json", "stream"] }
+
+# Security - use apple-native on macOS
+keyring = { version = "3", features = ["apple-native"] }
+
+# Utilities
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+dirs = "5"
+sha2 = "0.10"
+hex = "0.4"
+which = "7"
+
+# File search and pattern matching
+glob = "0.3"
+regex = "1"
+walkdir = "2"
+
+# Streaming
+tokio-stream = "0.1"
+futures-util = "0.3"
+
+# Terminal/PTY
+portable-pty = "0.8"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
